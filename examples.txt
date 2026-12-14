@@ -1,0 +1,17 @@
+>>> from telemetry import *
+>>> now = 0
+>>> m = Monitor(clock=lambda: now)
+>>> m.record("api", 100)
+>>> now = 10
+>>> m.record("api", 300, True)
+>>> m.report("api")
+{'count': 2, 'p95_ms': 300, 'error_rate': 0.5, 'state': 'alert'}
+>>> m.report("db")
+{'count': 0, 'state': 'no data'}
+>>> now = 60
+>>> m.report("api")["count"]
+1
+>>> m.record("api", -1)
+Traceback (most recent call last):
+...
+ValueError: Invalid latency
